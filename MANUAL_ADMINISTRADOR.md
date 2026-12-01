@@ -67,21 +67,33 @@ Acesse **Administração → Gestão de usuários**.
 
 ---
 
-## 4. Gestão de Selos Oficiais (`Gestão de Selos`)
+## 4. Gestão de Selos Oficiais e Conteúdo Institucional (`Gestão de Selos`)
 
 Os **Selos** funcionam como certificações oficiais da Prefeitura (ex.: *"Espaço Cultural Oficial de Castro"*, *"Ponto de Cultura Certificado"*, *"Agente Verificado"*).
 
-### 4.1 Criar um novo selo
+### 4.1 O que são os filtros "Agentes oficiais", "Espaços oficiais" e "Eventos oficiais"
+Nas telas de busca pública (`/agentes/`, `/espacos/`, `/eventos/`, `/projetos/`), os filtros **"Agentes oficiais"**, **"Espaços oficiais"** etc. exibem apenas os cadastros que receberam um **Selo Verificador** (configurados em `VERIFIED_SEALS` no ambiente; por padrão o selo **ID `1` — `Selo Mapas`**).
+
+> **Importante**: Cidadãos comuns não conseguem aplicar selos verificadores nos próprios cadastros. Apenas usuários com perfil **Administrador** (ou superior) podem conceder ou remover selos.
+
+### 4.2 Criar um novo selo
 1. Acesse **Administração → Gestão de Selos**.
 2. Clique em **Criar Selo**.
 3. Preencha **Nome**, **Descrição curta**, carregue a imagem/brasão do selo e defina o período de validade (se houver).
 4. Altere o status para **Publicado** para que ele fique disponível.
+5. *(Para a TI)*: Caso queira que o novo selo também ative os filtros *"Oficiais"* nas buscas, inclua o ID dele em `VERIFIED_SEALS` no `.env` do servidor (ex.: `VERIFIED_SEALS=1,2`).
 
-### 4.2 Aplicar um selo em um Agente, Espaço, Evento ou Projeto
-1. Navegue até a página pública do item desejado (por exemplo, um Espaço em `/espacos/`).
-2. Abra a página do item e clique na opção **Aplicar Selo** (ou na aba de edição do item, disponível para administradores).
-3. Selecione o selo oficial desejado e confirme.
-4. Na página de busca (ex.: `/espacos/`), usuários podem marcar o filtro **"Espaços oficiais"** para listar apenas os itens certificados com selos verificadores.
+### 4.3 Como tornar um Agente, Espaço, Evento ou Projeto oficial
+1. Faça login com uma conta **Administradora** e acesse a página pública do item desejado (por exemplo, em `/agentes/` ou `/espacos/`).
+2. Na ficha do item, localize a seção **"Verificações"**.
+3. Clique para adicionar uma verificação e selecione o selo verificador oficial desejado (ex.: **`Selo Mapas`**).
+4. A partir desse momento, o item passa a exibir o selo na ficha pública e passa a aparecer quando o cidadão marcar o filtro **"Agentes oficiais"** / **"Espaços oficiais"**.
+
+### 4.4 Como diferenciar servidores do município de agentes externos (cidadãos)
+Para manter claro para a população o que é **equipamento/programação oficial da Prefeitura** e o que é cadastro colaborativo de cidadãos/artistas:
+1. **Agente Coletivo Institucional**: Crie um **Agente Coletivo** (Tipo 2) chamado **"Secretaria Municipal de Cultura de Castro"** (ou **"Prefeitura Municipal de Castro"**), aplique o selo verificador oficial nele e vincule os servidores da Secretaria como administradores/agentes relacionados desse agente coletivo.
+2. **Publicação em nome da Prefeitura**: Ao cadastrar **Espaços Públicos** (ex.: *Museu do Tropeiro*, *Biblioteca Pública*, *Teatro*), **Eventos Oficiais** ou **Editais**, selecione esse agente coletivo institucional como responsável/proprietário — evitando vincular bens públicos ao CPF pessoal do servidor — e aplique o **Selo Oficial** na seção **Verificações**.
+3. **Permissões no Painel**: Apenas servidores autorizados recebem o papel **Administrador** (`admin`) em **Gestão de usuários**; cidadãos permanecem apenas com o cadastro comum.
 
 ---
 
